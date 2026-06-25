@@ -1,0 +1,21 @@
+{
+  "appId": "com.planningsalon.app",
+  "appName": "Planning Salon",
+  "webDir": "android-web",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#fff7f8",
+      "showSpinner": false
+    },
+    "Camera": {
+      "promptLabelHeader": "Photo planning papier",
+      "promptLabelPhoto": "Depuis la galerie",
+      "promptLabelPicture": "Prendre une photo"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

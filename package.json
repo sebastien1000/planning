@@ -1,0 +1,21 @@
+{
+  "name": "planning-salon-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application Android Capacitor pour Planning Salon",
+  "scripts": {
+    "build": "echo \"Application web statique prete dans android-web\"",
+    "cap:sync": "npx cap sync android",
+    "cap:copy": "npx cap copy android",
+    "cap:open": "npx cap open android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.1",
+    "@capacitor/camera": "^7.0.1",
+    "@capacitor/core": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.1"
+  }
+}

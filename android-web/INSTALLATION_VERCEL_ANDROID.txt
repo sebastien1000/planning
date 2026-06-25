@@ -1,0 +1,18 @@
+INSTALLATION SUR VERCEL + TELEPHONE ANDROID
+
+1. Dezipper ce dossier sur le PC.
+2. Aller sur https://vercel.com/drop
+3. Se connecter ou créer un compte Vercel.
+4. Glisser le dossier dézippé dans la page Vercel.
+   Important : glisser le dossier qui contient directement index.html, manifest.json, sw.js et icons.
+5. Cliquer sur Deploy.
+6. Copier le lien HTTPS donné par Vercel.
+7. Ouvrir ce lien sur le téléphone Android avec Chrome.
+8. Menu ⋮ en haut à droite > Installer l’application ou Ajouter à l’écran d’accueil.
+
+Identifiants de demo :
+- Julie / demo
+- Marion / demo
+- admin / demo uniquement en saisie manuelle, non visible dans l'interface
+
+Si l’ancienne version apparaît encore : vider le cache Chrome ou changer le nom du projet Vercel.

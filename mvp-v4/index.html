@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MVP Planning Salon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone">
+    <section id="loginScreen" class="screen active">
+      <div class="brand">
+        <div class="logo">JB</div>
+        <h1>Planning salon</h1>
+        <p>MVP mobile Julie & Marion</p>
+      </div>
+      <div class="card">
+        <label>Utilisateur</label>
+        <select id="loginUser"></select>
+        <label>Mot de passe</label>
+        <input id="loginPassword" type="password" placeholder="demo" value="demo" />
+        <label class="check"><input id="rememberMe" type="checkbox" checked /> Mémoriser sur cet appareil</label>
+        <button id="loginBtn" class="primary">Se connecter</button>
+        <button id="forgotBtn" class="ghost">Mot de passe oublié</button>
+        <p class="help">Démo : Admin / Julie / Marion — mot de passe <b>demo</b></p>
+      </div>
+    </section>
+
+    <section id="appScreen" class="screen">
+      <header class="topbar">
+        <button id="homeBtn" class="icon" title="Accueil planning">🏠</button>
+        <div>
+          <h2 id="pageTitle">Planning salon</h2>
+          <p id="userRole">Planning partagé</p>
+        </div>
+        <button id="logoutBtn" class="icon">⎋</button>
+      </header>
+
+      <section id="planningView" class="view active">
+        <div class="tabs" id="modeTabs">
+          <button data-mode="day" class="active">Jour</button>
+          <button data-mode="week">Semaine</button>
+          <button data-mode="month">Mois</button>
+        </div>
+        <div class="week-nav">
+          <button id="prevDay">‹</button>
+          <strong id="currentDateLabel"></strong>
+          <button id="nextDay">›</button>
+        </div>
+        <div class="room-tabs" id="roomTabs"></div>
+        <div id="planningArea"></div>
+        <div id="endSuggestion" class="suggestion hidden"></div>
+        <button id="photoQuickBtn" class="photo-fab">📷 Photo planning</button>
+      </section>
+
+      <section id="clientsView" class="view">
+        <div class="section-title">
+          <h3>Clientes</h3>
+          <button id="newClientBtn" class="pill">+ cliente</button>
+        </div>
+        <div id="clientList" class="list"></div>
+      </section>
+
+      <section id="servicesView" class="view">
+        <div class="section-title">
+          <h3>Prestations</h3>
+          <button id="newServiceBtn" class="pill">+ prestation</button>
+        </div>
+        <div id="serviceList" class="list"></div>
+      </section>
+
+      <section id="accountsView" class="view">
+        <div class="section-title">
+          <h3>Comptes</h3>
+          <button id="newUserBtn" class="pill admin-only">+ collaboratrice</button>
+        </div>
+        <div id="moneySummary" class="summary-grid"></div>
+        <div id="userList" class="list"></div>
+      </section>
+
+      <section id="moreView" class="view">
+        <div class="card">
+          <h3>Outils MVP</h3>
+          <button id="photoBtn" class="primary secondary">📷 Ajouter photo planning papier</button>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+          <div id="photoPreview"></div>
+          <button id="blockRoomBtn" class="ghost">🔒 Bloquer une salle</button>
+          <button id="resetDemoBtn" class="danger">Réinitialiser les données démo</button>
+        </div>
+      </section>
+
+      <nav class="bottom-nav">
+        <button data-view="planningView" class="active">📅<span>Planning</span></button>
+        <button data-view="clientsView">👤<span>Clientes</span></button>
+        <button data-view="servicesView">✨<span>Prestations</span></button>
+        <button data-view="accountsView">💶<span>Comptes</span></button>
+        <button data-view="moreView">⋯<span>Plus</span></button>
+      </nav>
+
+      <button id="addBookingBtn" class="fab">+</button>
+    </section>
+  </main>
+
+  <dialog id="bookingDialog">
+    <form method="dialog" class="dialog-card" id="bookingForm">
+      <div class="dialog-head"><h3 id="bookingTitle">Nouvelle réservation</h3><button value="cancel" class="icon">×</button></div>
+      <input type="hidden" id="bookingId" />
+      <label>Cliente</label><select id="bookingClient"></select>
+      <label>Collaboratrice</label><select id="bookingOwner"></select>
+      <label>Prestation</label><select id="bookingService"></select>
+      <div class="grid2"><div><label>Date</label><input id="bookingDate" type="date" required /></div><div><label>Heure</label><input id="bookingTime" type="time" required /></div></div>
+      <div class="grid2"><div><label>Durée</label><input id="bookingDuration" type="number" min="15" step="15" /></div><div><label>Salle auto</label><input id="bookingRoom" readonly /></div></div>
+      <label>Prix / compte</label><input id="bookingPrice" type="number" min="0" step="1" />
+      <label>Notes privées</label><textarea id="bookingNotes" placeholder="Visible admin + collaboratrice concernée"></textarea>
+      <p id="bookingError" class="error"></p>
+      <button class="primary" id="saveBookingBtn" value="default">Enregistrer</button>
+      <button class="ghost" value="cancel">Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="clientDialog">
+    <form method="dialog" class="dialog-card" id="clientForm">
+      <div class="dialog-head"><h3>Fiche cliente</h3><button value="cancel" class="icon">×</button></div>
+      <input type="hidden" id="clientId" />
+      <label>Nom</label><input id="clientName" required />
+      <label>Téléphone</label><input id="clientPhone" />
+      <label>Email</label><input id="clientEmail" />
+      <label>Habitude RDV</label>
+      <select id="clientFrequency"><option value="15">Tous les 15 jours</option><option value="21">Toutes les 3 semaines</option><option value="28">Toutes les 4 semaines</option><option value="0">Aucune habitude</option></select>
+      <label>Prestation habituelle</label><select id="clientDefaultService"></select>
+      <label>Collaboratrice habituelle</label><select id="clientDefaultOwner"></select>
+      <label>Préférences / habitudes</label><textarea id="clientNotes"></textarea>
+      <div id="clientHistory" class="soft-card"></div>
+      <button class="primary" value="default">Enregistrer la fiche</button>
+    </form>
+  </dialog>
+
+  <dialog id="serviceDialog">
+    <form method="dialog" class="dialog-card" id="serviceForm">
+      <div class="dialog-head"><h3>Prestation</h3><button value="cancel" class="icon">×</button></div>
+      <input type="hidden" id="serviceId" />
+      <label>Nom</label><input id="serviceName" required />
+      <label>Durée en minutes</label><input id="serviceDuration" type="number" min="15" step="15" required />
+      <label>Prix par défaut</label><input id="servicePrice" type="number" min="0" step="1" required />
+      <label>Salle associée</label><select id="serviceRoom"></select>
+      <button class="primary" value="default">Enregistrer</button>
+    </form>
+  </dialog>
+
+  <dialog id="nextDialog">
+    <form method="dialog" class="dialog-card" id="nextForm">
+      <div class="dialog-head"><h3>Proposer le prochain RDV</h3><button value="cancel" class="icon">×</button></div>
+      <div id="nextSummary" class="soft-card"></div>
+      <label>Date proposée</label><input id="nextDate" type="date" />
+      <label>Heure proposée</label><input id="nextTime" type="time" />
+      <label>Durée</label><input id="nextDuration" type="number" min="15" step="15" />
+      <p id="nextError" class="error"></p>
+      <button id="validateNextBtn" class="primary" value="default">Valider ce rendez-vous</button>
+      <button id="modifyNextBtn" class="ghost" value="cancel">Modifier plus tard</button>
+      <button id="skipNextBtn" class="text-danger" value="cancel">Ne pas proposer maintenant</button>
+    </form>
+  </dialog>
+
+  <dialog id="userDialog">
+    <form method="dialog" class="dialog-card" id="userForm">
+      <div class="dialog-head"><h3>Compte collaboratrice</h3><button value="cancel" class="icon">×</button></div>
+      <input type="hidden" id="userKey" />
+      <label>Identifiant</label><input id="userLogin" required />
+      <label>Nom affiché</label><input id="userName" required />
+      <label>Rôle</label><select id="userRoleSelect"><option value="collaboratrice">Collaboratrice</option><option value="admin">Admin</option></select>
+      <label>Mot de passe</label><input id="userPassword" value="demo" />
+      <button class="primary" value="default">Enregistrer</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

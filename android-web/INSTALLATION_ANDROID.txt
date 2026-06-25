@@ -1,0 +1,17 @@
+INSTALLATION SUR ANDROID - DEMO MVP
+
+Cette version est une PWA : une application web mobile installable sur Android depuis Chrome.
+Elle reste une démo locale : les données sont stockées sur l'appareil avec localStorage.
+Elle n'est pas encore synchronisée entre plusieurs téléphones.
+
+Méthode conseillée :
+1. Mettre le contenu du dossier en ligne sur GitHub Pages, Netlify, Vercel ou un petit hébergement HTTPS.
+2. Ouvrir le lien avec Chrome sur Android.
+3. Appuyer sur les trois points en haut à droite.
+4. Choisir "Ajouter à l'écran d'accueil" ou "Installer l'application".
+5. L'icône Planning apparaît sur le téléphone comme une application.
+
+Important :
+- Ouvrir directement index.html depuis les fichiers du téléphone ne permet pas toujours l'installation PWA.
+- Pour installer comme une vraie app depuis Chrome, il faut généralement un lien HTTPS.
+- Ce n'est pas encore un fichier APK. Pour un APK, il faudra ensuite utiliser Capacitor ou PWABuilder.
